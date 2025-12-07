@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - HOMELY</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo" onclick="goHome()">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">HOMELY</span>
+                </div>
+
+                <!-- Actions -->
+                <div class="header-actions">
+                    <button class="icon-btn" id="cartBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Product Detail View -->
+        <div id="productDetail" class="view">
+            <div class="product-view-header">
+                <div class="container">
+                    <button class="back-btn" id="backBtn" onclick="goBack()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Back
+                    </button>
+                </div>
+            </div>
+            <div class="product-view-content">
+                <div class="container product-view-grid">
+                    <div class="product-view-media" id="productImageContainer">
+                        <!-- Image will be injected here -->
+                    </div>
+                    <div class="product-view-details" id="productDetailsContainer">
+                        <!-- Details (title, price, description, ratings) injected here -->
+                    </div>
+                </div>
+
+                <div class="container product-reviews-section" id="productReviewsContainer">
+                    <!-- Reviews will be injected here -->
+                </div>
+
+                <div class="container similar-products-section">
+                    <h3 class="section-title">You may also like</h3>
+                    <div class="similar-products-grid" id="similarProductsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div class="cart-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <h2>Shopping Cart</h2>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <button class="close-btn" id="closeCartBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer" id="cartFooter"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="product-detail.js"></script>
+</body>
+</html>

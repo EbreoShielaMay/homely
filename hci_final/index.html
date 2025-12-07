@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMELY - Furniture & Home Decor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <span class="logo-text">HOMELY</span>
+                </div>
+
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <button class="nav-link" data-section="shop">Shop</button>
+                    <button class="nav-link" data-section="categories">Categories</button>
+                    <button class="nav-link" data-section="best-sellers">Products</button>
+                    <button class="nav-link" data-section="about">About</button>
+                </nav>
+
+                <!-- Search Form (submits to search-results.html?q=...) -->
+                <form id="searchForm" class="search-form" action="search-results.html" method="get">
+                    <input id="searchInput" name="q" class="search-input" type="search" placeholder="Search products, e.g. 'sofa'" aria-label="Search products">
+                    <button type="submit" class="search-submit" aria-label="Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Actions -->
+                <div class="header-actions">
+                    <button class="icon-btn" id="cartBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+
+                    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <nav class="nav-mobile">
+                    <button class="nav-link-mobile" data-section="shop">Shop</button>
+                    <button class="nav-link-mobile" data-section="categories">Categories</button>
+                    <button class="nav-link-mobile" data-section="best-sellers">Products</button>
+                    <button class="nav-link-mobile" data-section="about">About</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section id="bannerSection" class="banner-section">
+        <img id="bannerImage" src="a.avif" alt="HOMELY Furniture Showcase" class="banner-image">
+        <div class="banner-overlay-container">
+            <img id="bannerOverlay" src="logo_nobg.png" alt="Featured Collection" class="banner-overlay-image">
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home View -->
+        <div id="homeView" class="view">
+            <!-- Hero Section -->
+            <section id="shop" class="hero">
+                <div class="container">
+                    <div class="hero-grid">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Transform Your Space Into A Cozy Paradise.</h1>
+                            <p class="hero-description">
+                                Discover our curated collection of modern furniture and home decor. 
+                                Quality craftsmanship meets contemporary design.
+                            </p>
+                            <div class="hero-buttons">
+                                <button class="btn btn-primary" id="shopNowBtn">
+                                    Shop Now
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="stat">
+                                    <div class="stat-value">500+</div>
+                                    <div class="stat-label">Products</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">50K+</div>
+                                    <div class="stat-label">Happy Customers</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Satisfaction</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1565058650109-849d383455ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Modern living room">
+                            <div class="hero-offer">
+                                <div class="offer-value">30% OFF</div>
+                                <div class="offer-label">First Purchase</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Section -->
+            <section id="categories" class="categories">
+                <div class="container">
+                    <h2 class="section-title">Shop by Category</h2>
+                    <div class="category-buttons" id="categoryButtons"></div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="best-sellers" class="products-section">
+                <div class="container">
+                    <div class="products-header">
+                        <div>
+                            <h2 class="section-title">Featured Products</h2>
+                            <p class="section-subtitle">Discover our handpicked selection</p>
+                        </div>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="featured">Sort by: Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="productsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer id="about" class="footer">
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-column">
+                            <div class="footer-logo">
+                                <div class="logo-icon"></div>
+                                <span class="logo-text">HOMELY</span>
+                            </div>
+                            <p class="footer-description">
+                                Transform your space with our curated collection of modern furniture and decor.
+                            </p>
+                            <div class="social-links">
+                                <a href="#" class="social-link">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="footer-column">
+                            <h3 class="footer-heading">Shop</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">All Products</a></li>
+                                <li><a href="#">Living Room</a></li>
+                                <li><a href="#">Bedroom</a></li>
+                                <li><a href="#">Dining Room</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h3 class="footer-heading">Company</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Contact</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">Blog</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h3 class="footer-heading">Newsletter</h3>
+                            <p class="footer-newsletter-text">Subscribe to get special offers and updates.</p>
+                            <div class="newsletter-form">
+                                <input type="email" placeholder="Your email" class="newsletter-input">
+                                <button class="newsletter-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 HOMELY. All rights reserved.</p>
+                        <div class="footer-bottom-links">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Shop Page View -->
+        <div id="shopView" class="view" style="display: none;">
+            <div class="shop-header">
+                <div class="container">
+                    <div class="shop-header-top">
+                        <button class="back-btn" id="backFromShopBtn" onclick="goBackToHome()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Back to Home
+                        </button>
+                        <button class="icon-btn" id="shopCartBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                            <span class="cart-badge" id="shopCartBadge">0</span>
+                        </button>
+                    </div>
+                    <div class="shop-header-content">
+                        <div>
+                            <h1>Shop All Products</h1>
+                            <p id="productCount">Showing 8 of 8 products</p>
+                        </div>
+                        <div class="view-toggles">
+                            <button class="view-toggle active" data-view="grid">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-content">
+                <div class="container">
+                    <div class="shop-grid">
+                        <aside class="shop-sidebar">
+                            <h3 class="sidebar-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                                </svg>
+                                Filters
+                            </h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div id="shopCategoryFilters"></div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Price Range</h4>
+                                <div id="priceFilters"></div>
+                            </div>
+                        </aside>
+                        <div class="shop-products">
+                            <div class="products-grid" id="shopProductsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div class="cart-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <h2>Shopping Cart</h2>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <button class="close-btn" id="closeCartBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer" id="cartFooter"></div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+        <button class="modal-close" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+        <div id="checkoutContent">
+            <!-- Content will be injected by script.js -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
